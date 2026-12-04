@@ -75,8 +75,10 @@ jobs:
       - name: Query smoke test
         run: python main.py --query "What is the update policy for ADRs?"
 
-      - name: Upload the manifest
+      - name: Upload the manifest and the drift report
         uses: actions/upload-artifact@v4
         with:
           name: index-manifest
-          path: index/manifest.json
+          path: |
+            index/manifest.json
+            docs/generated/drift_report.md
